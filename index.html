@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capilla del Santísimo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap">
+<style>
+/* Layout: página editorial de una columna; fotos en marco de arco (motivo de la presentación), visor 360 a ancho completo. */
+:root{
+  --cream:#eee6dd;      /* fondo papel de la presentación */
+  --cream-2:#f6f1ea;
+  --sand:#d2bca2;       /* arena de los arcos */
+  --gold:#c4a064;       /* filete dorado */
+  --brown:#443523;      /* títulos */
+  --brown-soft:#5d5340; /* texto corrido */
+  --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--brown-soft);font-family:var(--font);font-size:17px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2{font-weight:300;color:var(--brown);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,7vw,5rem)}
+h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+p{margin:0 0 1rem;max-width:34em}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 1rem}
+.rule{width:64px;height:1px;background:var(--gold);margin:1.4rem 0}
+
+/* hero */
+.hero{position:relative;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));min-height:min(88vh,760px);display:flex;align-items:flex-end;background:var(--cream) url(img/hero.jpg) center right/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,230,221,.96) 0%,rgba(238,230,221,.7) 38%,rgba(238,230,221,0) 66%),linear-gradient(0deg,var(--cream) 0%,rgba(238,230,221,0) 22%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(16px,env(safe-area-inset-left,0px)) 4rem}
+.hero p.sub{font-size:1.15rem;max-width:22em;margin-top:1.2rem;color:var(--brown-soft)}
+
+section{padding-block:clamp(3rem,8vw,6.5rem)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.split>*{min-width:0}
+.split.rev .txt{order:2}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5;background:var(--sand);box-shadow:0 0 0 1px var(--gold),0 0 0 10px var(--cream),0 0 0 11px rgba(196,160,100,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.quote{font-weight:300;font-style:italic;font-size:1.25rem;color:var(--brown);border-left:1px solid var(--gold);padding-left:1.2rem;margin-top:1.8rem;max-width:26em}
+
+/* visor 360 */
+.viewer-sec{padding-block:clamp(2rem,6vw,4rem)}
+.viewer{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;background:var(--sand);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--gold);touch-action:none;cursor:grab}
+.viewer.drag{cursor:grabbing}
+.viewer canvas{display:block;width:100%;height:100%}
+.badge{position:absolute;top:14px;left:14px;display:flex;gap:.5rem;align-items:center;background:rgba(238,230,221,.9);color:var(--brown);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px;font-weight:500;pointer-events:none}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(68,53,35,.78);color:#f6f1ea;font-size:.85rem;padding:.45rem 1rem;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+.ctrls{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.ctrls button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(238,230,221,.92);color:var(--brown);font:500 1.2rem/1 var(--font);cursor:pointer}
+.ctrls button:hover{background:var(--cream-2)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:url(img/pano360.jpg) center/cover;color:#fff}
+.viewer.nogl .fallback{display:flex}
+
+/* materiales */
+.mat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.2rem}
+.mat div{border-top:1px solid var(--gold);padding-top:1rem}
+.mat h3{font-weight:500;color:var(--brown);font-size:1.05rem;margin:0 0 .4rem}
+.mat p{font-size:.98rem;margin:0}
+
+/* cierre */
+.closing{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.closing img{width:100%;display:block;max-height:70vh;object-fit:cover}
+.closing .wrap{text-align:center;padding:3rem max(16px,env(safe-area-inset-left,0px)) 1rem}
+.closing p{margin-inline:auto;font-size:1.2rem;color:var(--brown)}
+
+/* QR */
+.qr{display:flex;flex-direction:column;align-items:center;gap:1.2rem;text-align:center;margin-block:3rem 3rem}
+.qr h3{font-weight:300;color:var(--brown);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.qr img{width:min(240px,70vw);height:auto;image-rendering:pixelated}
+footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brown-soft)}
+.seal{width:min(220px,50%);display:block;margin-bottom:1.6rem}
+
+@media(max-width:760px){
+  body{font-size:16px}
+  .split{grid-template-columns:1fr}
+  .split.rev .txt{order:0}
+  .arch{aspect-ratio:1/1;max-width:420px}
+  .mat{grid-template-columns:1fr}
+  .hero{min-height:78vh;background-position:68% center}
+  .hero::after{background:linear-gradient(0deg,rgba(238,230,221,.97) 0%,rgba(238,230,221,.85) 40%,rgba(238,230,221,0) 75%)}
+  .viewer{aspect-ratio:4/5}
+  .hint{white-space:normal;text-align:center;width:max-content;max-width:70%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Proyecto arquitectónico</p>
+    <h1>Capilla del<br>Santísimo</h1>
+    <div class="rule"></div>
+    <p class="sub">Parroquia de San Ignacio de Loyola</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="split" id="oracion">
+    <div class="txt">
+      <p class="eyebrow">El interior</p>
+      <h2>Un espacio para la oración</h2>
+      <div class="rule"></div>
+      <p>La composición interior reúne el altar y los lugares de recogimiento en un ambiente íntimo.</p>
+      <p>La disposición invita a la contemplación y al silencio.</p>
+    </div>
+    <div class="arch"><img src="img/hero.jpg" alt="Fachada de la Capilla del Santísimo con su rótulo, banca de madera y piso de mármol" style="object-position:62% 50%"></div>
+  </section>
+</main>
+
+<section class="viewer-sec" id="recorrido">
+  <div class="wrap">
+    <p class="eyebrow">Recorrido en 360°</p>
+    <div class="viewer" id="viewer" aria-label="Vista 360 del interior de la capilla">
+      <div class="fallback">Tu navegador no admite la vista 360</div>
+      <div class="badge">360° · Interior</div>
+      <div class="hint" id="hint">Arrastra para mirar alrededor</div>
+      <div class="ctrls">
+        <button id="zin" aria-label="Acercar">+</button>
+        <button id="zout" aria-label="Alejar">−</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="split rev" id="identidad">
+    <div class="txt">
+      <img class="seal" src="img/sello.png" alt="Sello de la Parroquia de San Ignacio de Loyola, Arquidiócesis de Morelia">
+      <p class="eyebrow">Parroquia</p>
+      <h2>Identidad y sentido</h2>
+      <div class="rule"></div>
+      <p>La capilla pertenece a la Parroquia de San Ignacio de Loyola.</p>
+      <p>El proyecto integra el espacio de culto con la identidad de su comunidad.</p>
+      <p class="quote">Un lugar concebido para acompañar la vida espiritual parroquial.</p>
+    </div>
+    <div class="arch"><img src="img/identidad.jpg" alt="Capilla del Santísimo vista desde el acceso" style="object-position:58% 50%"></div>
+  </section>
+
+  <section class="split" id="acceso">
+    <div class="txt">
+      <p class="eyebrow">Recorrido</p>
+      <h2>Acceso y bienvenida</h2>
+      <div class="rule"></div>
+      <p>La entrada enmarca la capilla y permite reconocer de inmediato su espacio central.</p>
+      <p>Los bancos de madera orientan la estancia hacia el lugar de oración.</p>
+      <p>La luz cálida acompaña el recorrido desde el acceso.</p>
+    </div>
+    <div class="arch"><img src="img/acceso.jpg" alt="Acceso a la capilla con bancos de madera y luz cálida" style="object-position:70% 50%"></div>
+  </section>
+
+  <section class="split rev" id="materiales">
+    <div class="txt">
+      <p class="eyebrow">Detalle</p>
+      <h2>Materiales y luz</h2>
+      <div class="rule"></div>
+      <p>La piedra clara aporta textura y luminosidad al interior.</p>
+      <p>La madera introduce calidez en los elementos de oración.</p>
+      <p>La iluminación focal resalta los detalles del espacio sagrado.</p>
+    </div>
+    <div class="arch"><img src="img/materiales.jpg" alt="Custodia dorada, sagrario, piedra clara y reclinatorio de madera" style="object-position:48% 50%"></div>
+  </section>
+</main>
+
+<div class="closing">
+  <img src="img/cierre.jpg" alt="Vista frontal del altar con la custodia y los bancos de madera">
+  <div class="wrap">
+    <h2>Un lugar para encontrarse</h2>
+    <div class="rule" style="margin-inline:auto"></div>
+    <p>La Capilla del Santísimo reúne arquitectura, recogimiento y vida espiritual en un mismo espacio.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="qr">
+    <h3>Su donación es muy importante</h3>
+    <img src="qr.png" alt="Código QR de la Capilla del Santísimo">
+  </div>
+  <footer>Capilla del Santísimo · Parroquia de San Ignacio de Loyola</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('viewer');
+  try{
+    var W=el.clientWidth,H=el.clientHeight;
+    var renderer=new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.setSize(W,H);
+    el.insertBefore(renderer.domElement,el.firstChild);
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(70,W/H,.1,100);
+    var PHI=150*Math.PI/180, THETA=146*Math.PI/180; // cobertura aproximada de la imagen
+    var geo=new THREE.SphereGeometry(10,64,48,Math.PI/2-PHI/2,PHI,Math.PI/2-THETA/2,THETA);
+    geo.scale(-1,1,1);
+    var tex=new THREE.TextureLoader().load('img/pano360.jpg');
+    if(THREE.sRGBEncoding) tex.encoding=THREE.sRGBEncoding;
+    if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding;
+    scene.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex})));
+    var lon=0,lat=0,fov=70,auto=true,t0=performance.now(),dragging=false,px=0,py=0;
+    function limits(){
+      var v=fov*Math.PI/180/2, h=Math.atan(Math.tan(v)*camera.aspect);
+      return {lon:Math.max(0,PHI/2-h)*180/Math.PI*.98, lat:Math.max(0,THETA/2-v)*180/Math.PI*.98};
+    }
+    function render(){
+      var L=limits();
+      lon=Math.max(-L.lon,Math.min(L.lon,lon)); lat=Math.max(-L.lat,Math.min(L.lat,lat));
+      camera.fov=fov; camera.updateProjectionMatrix();
+      var a=lon*Math.PI/180,b=lat*Math.PI/180;
+      camera.lookAt(Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a));
+      renderer.render(scene,camera);
+    }
+    function stopAuto(){auto=false;var h=document.getElementById('hint');if(h)h.style.opacity=0;}
+    el.addEventListener('pointerdown',function(e){dragging=true;px=e.clientX;py=e.clientY;el.classList.add('drag');el.setPointerCapture(e.pointerId);stopAuto();});
+    el.addEventListener('pointermove',function(e){if(!dragging)return;var k=fov/ el.clientHeight*.9;lon+=(e.clientX-px)*k;lat+=(e.clientY-py)*k;px=e.clientX;py=e.clientY;});
+    function up(){dragging=false;el.classList.remove('drag');}
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+    el.addEventListener('wheel',function(e){e.preventDefault();fov=Math.max(40,Math.min(80,fov+e.deltaY*.03));stopAuto();},{passive:false});
+    document.getElementById('zin').onclick=function(){fov=Math.max(40,fov-8);stopAuto();};
+    document.getElementById('zout').onclick=function(){fov=Math.min(80,fov+8);stopAuto();};
+    window.addEventListener('resize',function(){var w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;});
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function loop(t){
+      if(auto&&!reduce){var L=limits();lon=Math.sin((t-t0)/4200)*L.lon*.8;}
+      render();requestAnimationFrame(loop);
+    })(t0);
+  }catch(err){el.classList.add('nogl');}
+})();
+</script>
+
+</body>
+</html>
