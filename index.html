@@ -20,6 +20,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+body{margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--brown-soft);font-family:var(--font);font-size:17px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .wrap{max-width:1080px;margin:0 auto}
@@ -34,6 +35,8 @@ p{margin:0 0 1rem;max-width:34em}
 .hero{position:relative;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));min-height:min(88vh,760px);display:flex;align-items:flex-end;background:var(--cream) url(img/hero.jpg) center right/cover no-repeat;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,230,221,.96) 0%,rgba(238,230,221,.7) 38%,rgba(238,230,221,0) 66%),linear-gradient(0deg,var(--cream) 0%,rgba(238,230,221,0) 22%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(16px,env(safe-area-inset-left,0px)) 4rem}
+.hero-logo{display:block;width:clamp(92px,11vw,128px);height:auto;margin:0 0 1.6rem}
+.hero-img{display:none}
 .hero p.sub{font-size:1.15rem;max-width:22em;margin-top:1.2rem;color:var(--brown-soft)}
 
 section{padding-block:clamp(3rem,8vw,6.5rem)}
@@ -79,8 +82,13 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
   .split.rev .txt{order:0}
   .arch{aspect-ratio:1/1;max-width:420px}
   .mat{grid-template-columns:1fr}
-  .hero{min-height:78vh;background-position:68% center}
-  .hero::after{background:linear-gradient(0deg,rgba(238,230,221,.97) 0%,rgba(238,230,221,.85) 40%,rgba(238,230,221,0) 75%)}
+  .hero{min-height:0;display:block;background:var(--cream)}
+  .hero::after{display:none}
+  .hero .wrap{padding:calc(2.2rem + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 1.5rem;text-align:center}
+  .hero-logo{margin:0 auto 1.4rem;width:104px}
+  .hero .rule{margin-inline:auto}
+  .hero p.sub{margin-inline:auto;font-size:1.05rem}
+  .hero-img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:60% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
   .viewer{aspect-ratio:4/5}
   .hint{white-space:normal;text-align:center;width:max-content;max-width:70%}
 }
@@ -92,11 +100,13 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
 
 <header class="hero">
   <div class="wrap">
+    <img class="hero-logo" src="img/sello.png" alt="Sello de la Parroquia de San Ignacio de Loyola, Arquidiócesis de Morelia">
     <p class="eyebrow">Proyecto arquitectónico</p>
     <h1>Capilla del<br>Santísimo</h1>
     <div class="rule"></div>
     <p class="sub">Parroquia de San Ignacio de Loyola</p>
   </div>
+  <img class="hero-img" src="img/hero.jpg" alt="Fachada de la Capilla del Santísimo con su rótulo, banca de madera y piso de mármol">
 </header>
 
 <main class="wrap">
