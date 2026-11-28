@@ -6,7 +6,7 @@
 <title>Capilla del Santísimo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Gelasio:wght@400;500&display=swap">
 <style>
 /* Layout: página editorial de una columna; fotos en marco de arco (motivo de la presentación), visor 360 a ancho completo. */
 :root{
@@ -17,14 +17,15 @@
   --brown:#443523;      /* títulos */
   --brown-soft:#5d5340; /* texto corrido */
   --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Georgia Pro','Gelasio',Georgia,'Times New Roman',serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 body{margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--brown-soft);font-family:var(--font);font-size:17px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
-.wrap{max-width:1080px;margin:0 auto}
-h1,h2{font-weight:300;color:var(--brown);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--brown);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
 h1{font-size:clamp(2.6rem,7vw,5rem)}
 h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 p{margin:0 0 1rem;max-width:34em}
@@ -40,10 +41,11 @@ p{margin:0 0 1rem;max-width:34em}
 .hero p.sub{font-size:1.15rem;max-width:22em;margin-top:1.2rem;color:var(--brown-soft)}
 
 section{padding-block:clamp(3rem,8vw,6.5rem)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
 .split>*{min-width:0}
+.split.rev{grid-template-columns:1.15fr .85fr}
 .split.rev .txt{order:2}
-.arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5;background:var(--sand);box-shadow:0 0 0 1px var(--gold),0 0 0 10px var(--cream),0 0 0 11px rgba(196,160,100,.55)}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:1/1;background:var(--sand);box-shadow:0 0 0 1px var(--gold),0 0 0 10px var(--cream),0 0 0 11px rgba(196,160,100,.55)}
 .arch img{width:100%;height:100%;object-fit:cover;display:block}
 .quote{font-weight:300;font-style:italic;font-size:1.25rem;color:var(--brown);border-left:1px solid var(--gold);padding-left:1.2rem;margin-top:1.8rem;max-width:26em}
 
@@ -86,9 +88,9 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
 
 @media(max-width:760px){
   body{font-size:16px}
-  .split{grid-template-columns:1fr}
+  .split,.split.rev{grid-template-columns:1fr}
   .split.rev .txt{order:0}
-  .arch{aspect-ratio:1/1;max-width:420px}
+  .arch{aspect-ratio:1/1;max-width:none;width:100%}
   .mat{grid-template-columns:1fr}
   .hero{min-height:0;display:block;background:var(--cream)}
   .hero::after{display:none}
@@ -123,8 +125,7 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
       <p class="eyebrow">El interior</p>
       <h2>Un espacio para la oración</h2>
       <div class="rule"></div>
-      <p>La composición interior reúne el altar y los lugares de recogimiento en un ambiente íntimo.</p>
-      <p>La disposición invita a la contemplación y al silencio.</p>
+      <p>La composición interior reúne el camarín y el sagrario en un ambiente íntimo y espiritual que nos invita a la contemplación, oración y al silencio.</p>
     </div>
     <div class="arch"><img src="img/hero.jpg" alt="Fachada de la Capilla del Santísimo con su rótulo, banca de madera y piso de mármol" style="object-position:62% 50%"></div>
   </section>
@@ -132,7 +133,7 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
 
 <section class="viewer-sec" id="recorrido">
   <div class="wrap">
-    <p class="eyebrow">Recorrido en 360°</p>
+    <p class="eyebrow">Vista 360°</p>
     <div class="viewer" id="viewer" aria-label="Vista 360 del interior de la capilla">
       <div class="fallback">Tu navegador no admite la vista 360</div>
       <div class="badge">360° · Interior</div>
@@ -170,7 +171,7 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
       <p class="eyebrow">Parroquia</p>
       <h2>Identidad y sentido</h2>
       <div class="rule"></div>
-      <p>La capilla pertenece a la Parroquia de San Ignacio de Loyola.</p>
+      <p>La capilla del Santísimo será parte de la Parroquia de San Ignacio de Loyola.</p>
       <p>El proyecto integra el espacio de culto con la identidad de su comunidad.</p>
       <p class="quote">Un lugar concebido para acompañar la vida espiritual parroquial.</p>
     </div>
@@ -183,10 +184,10 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
       <h2>Acceso y bienvenida</h2>
       <div class="rule"></div>
       <p>La entrada enmarca la capilla y permite reconocer de inmediato su espacio central.</p>
-      <p>Los bancos de madera orientan la estancia hacia el lugar de oración.</p>
+      <p>Los reclinatorios de madera orientan la estancia hacia el lugar de oración.</p>
       <p>La luz cálida acompaña el recorrido desde el acceso.</p>
     </div>
-    <div class="arch"><img src="img/acceso.jpg" alt="Acceso a la capilla con bancos de madera y luz cálida" style="object-position:70% 50%"></div>
+    <div class="arch"><img src="img/acceso.jpg" alt="Acceso a la capilla con reclinatorios de madera y luz cálida" style="object-position:70% 50%"></div>
   </section>
 
   <section class="split rev" id="materiales">
