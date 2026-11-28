@@ -73,6 +73,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brown);outline-offs
 .closing .wrap{text-align:center;padding:3rem max(16px,env(safe-area-inset-left,0px)) 1rem}
 .closing p{margin-inline:auto;font-size:1.2rem;color:var(--brown)}
 
+.firma{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding-top:2.5rem;margin-bottom:1.6rem;border-top:1px solid rgba(196,160,100,.6);max-width:420px;margin-inline:auto}
+.firma span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.firma img{width:min(220px,60vw);height:auto;display:block}
+.pie{margin:0 auto;max-width:none}
 footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brown-soft)}
 .seal{width:min(220px,50%);display:block;margin-bottom:1.6rem}
 
@@ -186,7 +190,10 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
 </div>
 
 <div class="wrap">
-  <footer>Capilla del Santísimo · Parroquia de San Ignacio de Loyola</footer>
+  <footer>
+    <div class="firma"><span>Proyecto y diseño</span><img src="img/betanzos.png" alt="Betanzos Arquitectura Integral" width="220"></div>
+    <p class="pie">Capilla del Santísimo · Parroquia de San Ignacio de Loyola</p>
+  </footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
