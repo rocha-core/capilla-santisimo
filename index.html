@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brown);outline-offs
 
 /* cierre */
 .closing{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
-.closing img{width:100%;height:auto;display:block}
+.closing img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%)}
 @media(max-width:760px){.closing img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}}
 .closing .wrap{text-align:center;padding:3rem max(16px,env(safe-area-inset-left,0px)) 1rem}
 .closing p{margin-inline:auto;font-size:1.2rem;color:var(--brown)}
