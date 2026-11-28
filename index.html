@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Gelasio:wght@400;500&display=swap">
 <style>
+@font-face{font-family:'Inters';src:url(fonts/inters.otf) format('opentype');font-weight:400;font-style:normal;font-display:swap}
 /* Layout: página editorial de una columna; fotos en marco de arco (motivo de la presentación), visor 360 a ancho completo. */
 :root{
   --cream:#eee6dd;      /* fondo papel de la presentación */
@@ -26,7 +27,7 @@ html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--brown-soft);font-family:var(--font);font-size:17px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .wrap{max-width:1180px;margin:0 auto}
 h1,h2{font-family:var(--serif);font-weight:400;color:var(--brown);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.6rem,7vw,5rem)}
+h1{font-family:'Inters','Gelasio',Georgia,serif;font-weight:400;font-size:clamp(2.9rem,8vw,5.4rem);line-height:1.08;letter-spacing:0}
 h2{font-size:clamp(2rem,4.6vw,3.2rem)}
 p{margin:0 0 1rem;max-width:34em}
 .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 1rem}
@@ -75,7 +76,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brown);outline-offs
 
 /* cierre */
 .closing{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
-.closing img{width:100%;display:block;max-height:70vh;object-fit:cover}
+.closing img{width:100%;height:auto;display:block}
+@media(max-width:760px){.closing img{aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}}
 .closing .wrap{text-align:center;padding:3rem max(16px,env(safe-area-inset-left,0px)) 1rem}
 .closing p{margin-inline:auto;font-size:1.2rem;color:var(--brown)}
 
