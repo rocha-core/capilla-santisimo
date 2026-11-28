@@ -61,6 +61,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brown);outline-offs
 .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:url(img/pano360.jpg) center/cover;color:#fff}
 .viewer.nogl .fallback{display:flex}
 
+/* recorrido en video */
+.video-sec{padding-block:clamp(2.5rem,7vw,5rem)}
+.vid{margin:0;display:flex;justify-content:center}
+.vid video{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;background:#2b2118;border-radius:6px;box-shadow:0 0 0 1px var(--gold),0 0 0 10px var(--cream),0 0 0 11px rgba(196,160,100,.55)}
 /* materiales */
 .mat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.2rem}
 .mat div{border-top:1px solid var(--gold);padding-top:1rem}
@@ -138,6 +142,24 @@ footer{text-align:center;font-size:.85rem;padding-bottom:2.5rem;color:var(--brow
         <button id="zout" aria-label="Alejar">−</button>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="video-sec wrap" id="video">
+  <div class="split">
+    <div class="txt">
+      <p class="eyebrow">Recorrido virtual</p>
+      <h2>Conoce la capilla en movimiento</h2>
+      <div class="rule"></div>
+      <p>Recorre el espacio desde el acceso hasta el altar.</p>
+      <p>Presiona reproducir y activa el sonido para escuchar el recorrido.</p>
+    </div>
+    <figure class="vid">
+      <video controls playsinline preload="metadata" poster="media/recorrido-poster.jpg" aria-label="Recorrido virtual por la Capilla del Santísimo">
+        <source src="media/recorrido.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </figure>
   </div>
 </section>
 
